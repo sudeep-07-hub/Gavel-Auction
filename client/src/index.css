@@ -1,0 +1,154 @@
+/* ─── 1. Google Fonts — MUST be line 1 ─── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap');
+
+/* ─── 2. Tailwind directives — MUST follow immediately ─── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── 3. Base HTML reset ─── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #0D0F14;
+    color: #E8E2D5;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Prevent any unstyled flash on route change */
+  #root {
+    min-height: 100vh;
+    background-color: #0D0F14;
+  }
+
+  /* Custom scrollbar — matches dark luxury palette */
+  ::-webkit-scrollbar        { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track  { background: #0D0F14; }
+  ::-webkit-scrollbar-thumb  { background: #2A2D35; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #C9A84C; }
+
+  /* Remove default input/button browser styles */
+  input, textarea, select, button {
+    outline: none;
+    font-family: inherit;
+  }
+
+  /* Remove blue hyperlink colour */
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* ─── 4. Reusable component layer ─── */
+@layer components {
+
+  /* Gold accent left-border card (the core dark luxury element) */
+  .card-auction {
+    @apply bg-auction-surface border-l-2 border-auction-gold;
+    border-top: 0.5px solid #2A2D35;
+    border-right: 0.5px solid #2A2D35;
+    border-bottom: 0.5px solid #2A2D35;
+  }
+
+  /* Standard dark input field */
+  .input-dark {
+    @apply w-full bg-auction-card border border-auction-border text-auction-text
+           font-mono text-sm px-4 py-3 placeholder-auction-muted
+           focus:border-auction-gold focus:ring-1 focus:ring-auction-gold
+           transition-colors duration-150;
+    border-radius: 0;   /* Sharp — no rounded corners per design spec */
+  }
+
+  /* Gold primary button */
+  .btn-gold {
+    @apply bg-auction-gold text-auction-bg font-mono text-sm font-medium
+           uppercase tracking-widest px-6 py-3
+           hover:bg-auction-gold-light
+           active:scale-[0.98]
+           transition-all duration-150
+           disabled:opacity-40 disabled:cursor-not-allowed;
+    border-radius: 0;
+  }
+
+  /* Ghost button (outlined gold) */
+  .btn-ghost {
+    @apply border border-auction-gold text-auction-gold font-mono text-sm
+           uppercase tracking-widest px-6 py-3
+           hover:bg-auction-gold hover:text-auction-bg
+           transition-all duration-150;
+    border-radius: 0;
+  }
+
+  /* Shimmer skeleton base */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      #1A1D26 25%,
+      #2A2D35 50%,
+      #1A1D26 75%
+    );
+    background-size: 600px 100%;
+    @apply animate-shimmer;
+  }
+
+  /* Status badges */
+  .badge-active {
+    @apply font-mono text-2xs uppercase tracking-widest px-2 py-0.5
+           border border-green-500 text-green-400;
+  }
+  .badge-closed {
+    @apply font-mono text-2xs uppercase tracking-widest px-2 py-0.5
+           border border-auction-border text-auction-muted;
+  }
+  .badge-winning {
+    @apply font-mono text-2xs uppercase tracking-widest px-2 py-0.5
+           border border-auction-gold text-auction-gold;
+  }
+  .badge-outbid {
+    @apply font-mono text-2xs uppercase tracking-widest px-2 py-0.5
+           border border-auction-red text-auction-red;
+  }
+}
+
+/* ─── 5. Price flash animation (applied via JS) ─── */
+.price-flash {
+  animation: priceFlash 700ms ease-out forwards;
+}
+
+@keyframes priceFlash {
+  0%   { color: #FFFFFF; }
+  100% { color: #C9A84C; }
+}
+
+/* ─── 6. Bid feed slide-in animation ─── */
+.bid-new {
+  animation: bidPop 300ms ease-out forwards;
+}
+
+@keyframes bidPop {
+  0%   { opacity: 0; transform: translateY(-12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── 7. Toast slide-in from right ─── */
+.toast-enter {
+  animation: toastSlide 200ms ease-out forwards;
+}
+
+@keyframes toastSlide {
+  0%   { opacity: 0; transform: translateX(120px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
